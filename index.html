@@ -21,7 +21,29 @@
   body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65}
   a{color:var(--gold-soft);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+  /* ---------- ambient background art (imagery as glowing backgrounds) ---------- */
+  .art{position:absolute;inset:0;z-index:0;pointer-events:none;background-repeat:no-repeat;
+    mix-blend-mode:screen}
+  .art-uni{background-image:url('images/history-of-universe-nasa-wmap.jpg');
+    background-position:right -30px center;background-size:auto 115%;opacity:.5;
+    -webkit-mask-image:radial-gradient(115% 115% at 78% 50%,black 42%,transparent 80%);
+    mask-image:radial-gradient(115% 115% at 78% 50%,black 42%,transparent 80%)}
+  .art-m87{background-image:url('images/m87-eht-2019.jpg');
+    background-position:right 12% center;background-size:auto 135%;opacity:.55;
+    -webkit-mask-image:radial-gradient(110% 110% at 80% 50%,black 40%,transparent 78%);
+    mask-image:radial-gradient(110% 110% at 80% 50%,black 40%,transparent 78%)}
+  .art-gw{background-image:url('images/gw150914-ligo.png');
+    filter:invert(1) hue-rotate(180deg);
+    background-position:right -20px center;background-size:auto 150%;opacity:.38;
+    -webkit-mask-image:radial-gradient(115% 115% at 80% 50%,black 40%,transparent 80%);
+    mask-image:radial-gradient(115% 115% at 80% 50%,black 40%,transparent 80%)}
+  .art-cmb{background-image:url('images/cmb-planck-map.jpg');
+    filter:invert(1) hue-rotate(180deg);
+    background-position:right -80px center;background-size:auto 165%;opacity:.32;
+    -webkit-mask-image:radial-gradient(110% 110% at 80% 50%,black 38%,transparent 78%);
+    mask-image:radial-gradient(110% 110% at 80% 50%,black 38%,transparent 78%)}
 
   /* ---------- nav ---------- */
   header.nav{position:sticky;top:0;z-index:50;background:rgba(10,17,34,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
@@ -39,7 +61,7 @@
       radial-gradient(900px 420px at 12% 112%,rgba(217,178,106,.16),transparent 60%),
       linear-gradient(180deg,#0b1329 0%,var(--bg) 100%)}
   .hero-bg{position:absolute;inset:0;background:url('images/planck-cmb-frequencies.jpg') center/cover no-repeat;
-    opacity:.20;
+    opacity:.32;mix-blend-mode:screen;
     -webkit-mask-image:radial-gradient(120% 105% at 72% 45%,black 32%,transparent 78%);
     mask-image:radial-gradient(120% 105% at 72% 45%,black 32%,transparent 78%)}
   .hero-stars{position:absolute;inset:0;
@@ -71,7 +93,7 @@
   .card .v.small{font-family:var(--sans);font-size:.95rem;font-weight:500;line-height:1.55}
 
   /* ---------- sections ---------- */
-  section{padding:72px 0 8px}
+  section{padding:72px 0 8px;position:relative}
   .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
   .sec-head .num{font-family:var(--serif);color:var(--gold);font-size:1.05rem;font-weight:700;letter-spacing:.14em;opacity:.9}
   .sec-head h2{font-family:var(--serif);font-size:clamp(1.85rem,3.6vw,2.5rem);font-weight:700}
@@ -79,17 +101,6 @@
   .prose{color:var(--muted);max-width:780px}
   .prose p+p{margin-top:14px}
   .prose strong{color:var(--text)}
-
-  /* ---------- figures / gallery ---------- */
-  .figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin-top:26px}
-  .fig{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:14px;transition:transform .3s,border-color .3s,box-shadow .3s}
-  .fig:hover{transform:translateY(-5px);border-color:var(--line);box-shadow:0 18px 44px rgba(217,178,106,.15)}
-  .fig img{width:100%;display:block;border-radius:10px}
-  .fig figcaption{padding:13px 6px 5px;font-size:.875rem;color:var(--muted);line-height:1.55}
-  .fig figcaption b{display:block;color:var(--text);font-family:var(--serif);font-size:1.12rem;font-weight:600;margin-bottom:3px}
-  .fig-wide{grid-column:1/-1}
-  .fig-wide img{max-height:560px;object-fit:contain;background:#000}
-  .credits{color:var(--muted);font-size:.8rem;opacity:.85;margin-top:18px;max-width:900px}
 
   /* ---------- timeline ---------- */
   .timeline{border-left:2px solid var(--line);margin:8px 0 0 6px}
@@ -125,11 +136,13 @@
   /* ---------- footer ---------- */
   footer{margin-top:86px;border-top:1px solid var(--line-soft);padding:36px 0 46px;color:var(--muted);font-size:.92rem}
   .foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  .img-credit{width:100%;margin-top:18px;font-size:.78rem;opacity:.75}
 
   @media (max-width:640px){
     .hero{padding:64px 0 62px}
     .nav-links{gap:16px}
     .btn-ghost{margin-left:0;margin-top:10px}
+    .art{opacity:.26}
   }
 </style>
 </head>
@@ -149,7 +162,6 @@
     </a>
     <nav class="nav-links">
       <a href="#about">About</a>
-      <a href="#cosmos">Cosmos</a>
       <a href="#dates">Dates</a>
       <a href="#speakers">Speakers</a>
       <a href="#programme">Programme</a>
@@ -187,6 +199,7 @@
 
 <!-- ================= ABOUT ================= -->
 <section id="about">
+  <div class="art art-uni" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head"><span class="num">01</span><h2>About the symposium</h2><div class="rule"></div></div>
     <div class="prose">
@@ -203,56 +216,10 @@
   </div>
 </section>
 
-<!-- ================= COSMOS IN IMAGES ================= -->
-<section id="cosmos">
-  <div class="wrap">
-    <div class="sec-head"><span class="num">02</span><h2>The cosmos in images</h2><div class="rule"></div></div>
-    <div class="prose">
-      <p>From the first instant of inflation to the shadows of black holes — some of the images that
-      have shaped modern cosmology and gravitation.</p>
-    </div>
-
-    <div class="figures">
-      <figure class="fig fig-wide">
-        <img src="images/history-of-universe-nasa-wmap.jpg" alt="NASA/WMAP illustration of the history of the Universe: inflation, the cosmic microwave background afterglow at 375,000 years, dark ages, first stars, galaxy development and dark-energy accelerated expansion over 13.77 billion years." loading="lazy">
-        <figcaption><b>History of the Universe</b>
-          From quantum fluctuations and <b style="display:inline;font-size:inherit;color:var(--gold-soft)">inflation</b> to the cosmic microwave
-          background “afterglow” at 375,000 years, the dark ages, the first stars, and the
-          dark-energy-driven expansion of today. <i>Image: NASA / WMAP Science Team.</i></figcaption>
-      </figure>
-
-      <figure class="fig">
-        <img src="images/cmb-planck-map.jpg" alt="All-sky map of cosmic microwave background temperature anisotropies measured by ESA's Planck satellite." loading="lazy">
-        <figcaption><b>Cosmic microwave background</b>
-          The oldest light in the Universe — temperature fluctuations of a few millionths of a degree,
-          as mapped by ESA's Planck satellite. <i>Image: ESA Planck Collaboration.</i></figcaption>
-      </figure>
-
-      <figure class="fig">
-        <img src="images/m87-eht-2019.jpg" alt="Four Event Horizon Telescope images of the black hole M87* observed in April 2019, showing the bright emission ring around its shadow." loading="lazy">
-        <figcaption><b>A black hole's shadow</b>
-          M87*, imaged by the Event Horizon Telescope in April 2019 — the first image of a black hole.
-          <i>Image: EHT Collaboration.</i></figcaption>
-      </figure>
-
-      <figure class="fig">
-        <img src="images/gw150914-ligo.png" alt="LIGO GW150914 gravitational-wave signal: the characteristic rising chirp waveform of two merging black holes." loading="lazy">
-        <figcaption><b>Gravitational waves</b>
-          The GW150914 chirp — the first direct detection of gravitational waves (LIGO, 2015),
-          from the merger of two black holes. <i>Image: LIGO / Virgo Collaboration (GWOSC).</i></figcaption>
-      </figure>
-    </div>
-
-    <p class="credits">Science imagery credits: NASA / WMAP Science Team · ESA Planck Collaboration ·
-      Event Horizon Telescope Collaboration · LIGO / Virgo Collaboration (Gravitational Wave Open Science Center).
-      Images are used here for illustrative purposes in a not-for-profit academic setting.</p>
-  </div>
-</section>
-
 <!-- ================= IMPORTANT DATES ================= -->
 <section id="dates">
   <div class="wrap">
-    <div class="sec-head"><span class="num">03</span><h2>Dates</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">02</span><h2>Dates</h2><div class="rule"></div></div>
     <div class="timeline">
       <div class="tl"><div class="when">2 – 5 February 2027</div><div class="what">COGS 2027 symposium (Tuesday – Friday)</div></div>
     </div>
@@ -261,8 +228,9 @@
 
 <!-- ================= SPEAKERS ================= -->
 <section id="speakers">
+  <div class="art art-m87" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="sec-head"><span class="num">04</span><h2>Invited speakers</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">03</span><h2>Invited speakers</h2><div class="rule"></div></div>
     <div class="prose" style="margin-bottom:22px">
       <p>Invited speakers will be announced here as they are confirmed.</p>
     </div>
@@ -276,8 +244,9 @@
 
 <!-- ================= PROGRAMME ================= -->
 <section id="programme">
+  <div class="art art-gw" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="sec-head"><span class="num">05</span><h2>Programme</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">04</span><h2>Programme</h2><div class="rule"></div></div>
     <div class="prose" style="margin-bottom:22px">
       <p>The symposium runs from <strong>Tuesday 2 February</strong> to <strong>Friday 5 February 2027</strong>.
       The schedule of invited presentations and discussions will be shared with participants in due course.</p>
@@ -293,8 +262,9 @@
 
 <!-- ================= REGISTRATION ================= -->
 <section id="registration">
+  <div class="art art-cmb" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="sec-head"><span class="num">06</span><h2>Registration</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">05</span><h2>Registration</h2><div class="rule"></div></div>
     <div class="prose">
       <p>Participation is by invitation only. Registration information will be sent directly to invited participants. The registration fees are:</p>
     </div>
@@ -329,7 +299,7 @@
 <!-- ================= VENUE ================= -->
 <section id="venue">
   <div class="wrap">
-    <div class="sec-head"><span class="num">07</span><h2>Venue &amp; travel</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">06</span><h2>Venue &amp; travel</h2><div class="rule"></div></div>
     <div class="prose">
       <p><strong>Indian Statistical Institute, Kolkata</strong><br>
       203 B. T. Road, Kolkata 700108, West Bengal, India<br>
@@ -351,7 +321,7 @@
 <!-- ================= COMMITTEE ================= -->
 <section id="committee">
   <div class="wrap">
-    <div class="sec-head"><span class="num">08</span><h2>Organising committee</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">07</span><h2>Organising committee</h2><div class="rule"></div></div>
     <div class="prose" style="margin-bottom:22px">
       <p>COGS 2027 is organised by the <strong>Physics and Applied Mathematics Unit, Indian Statistical Institute, Kolkata</strong>.</p>
       <p><strong>Local Organising Committee</strong></p>
@@ -375,7 +345,7 @@
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="wrap">
-    <div class="sec-head"><span class="num">09</span><h2>Contact</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">08</span><h2>Contact</h2><div class="rule"></div></div>
     <div class="prose">
       <p>For any queries about COGS 2027, please write to the local organising committee:</p>
       <p>📧 <a href="mailto:cogs.isical@gmail.com">cogs.isical@gmail.com</a><br>
@@ -391,6 +361,7 @@
   <div class="wrap foot-in">
     <div>© 2027 Cosmology, Origins and Gravity Symposium · Indian Statistical Institute, Kolkata</div>
     <div><a href="#top">Back to top ↑</a></div>
+    <div class="img-credit">Background imagery: NASA / WMAP Science Team · ESA Planck Collaboration · Event Horizon Telescope Collaboration · LIGO / Virgo Collaboration (GWOSC) — used for illustration in a not-for-profit academic setting.</div>
   </div>
 </footer>
 

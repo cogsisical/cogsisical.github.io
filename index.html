@@ -37,27 +37,35 @@
     background:
       radial-gradient(1100px 480px at 78% -12%,rgba(84,106,220,.32),transparent 62%),
       radial-gradient(900px 420px at 12% 112%,rgba(217,178,106,.16),transparent 60%),
+      linear-gradient(180deg,#0b1329 0%,var(--bg) 100%)}
+  .hero-bg{position:absolute;inset:0;background:url('images/planck-cmb-frequencies.jpg') center/cover no-repeat;
+    opacity:.20;
+    -webkit-mask-image:radial-gradient(120% 105% at 72% 45%,black 32%,transparent 78%);
+    mask-image:radial-gradient(120% 105% at 72% 45%,black 32%,transparent 78%)}
+  .hero-stars{position:absolute;inset:0;
+    background:
       radial-gradient(2px 2px at 18% 32%,rgba(255,255,255,.55),transparent 100%),
       radial-gradient(1.6px 1.6px at 68% 18%,rgba(255,255,255,.5),transparent 100%),
       radial-gradient(1.6px 1.6px at 84% 58%,rgba(255,255,255,.42),transparent 100%),
       radial-gradient(2px 2px at 34% 72%,rgba(255,255,255,.38),transparent 100%),
       radial-gradient(1.4px 1.4px at 52% 44%,rgba(255,255,255,.45),transparent 100%),
-      radial-gradient(1.8px 1.8px at 92% 30%,rgba(255,255,255,.36),transparent 100%),
-      linear-gradient(180deg,#0b1329 0%,var(--bg) 100%)}
+      radial-gradient(1.8px 1.8px at 92% 30%,rgba(255,255,255,.36),transparent 100%)}
+  .hero .wrap{position:relative;z-index:1}
   .kicker{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:.8rem;font-weight:600}
   .hero h1{font-family:var(--serif);font-size:clamp(2.5rem,6vw,4.35rem);line-height:1.08;font-weight:700;margin:18px 0 10px}
   .hero h1 .thin{display:block;font-weight:500;color:var(--gold-soft)}
   .hero .lede{max-width:660px;color:var(--muted);font-size:1.12rem;margin:18px 0 30px}
-  .btn{display:inline-block;padding:13px 30px;border-radius:999px;font-weight:600;font-size:.95rem;letter-spacing:.03em}
+  .btn{display:inline-block;padding:13px 30px;border-radius:999px;font-weight:600;font-size:.95rem;letter-spacing:.03em;transition:.25s}
   .btn:hover{text-decoration:none}
-  .btn-gold{background:linear-gradient(135deg,#e2c184,#c69c53);color:#221a08}
-  .btn-gold:hover{filter:brightness(1.07)}
+  .btn-gold{background:linear-gradient(135deg,#e2c184,#c69c53);color:#221a08;box-shadow:0 8px 26px rgba(217,178,106,.28)}
+  .btn-gold:hover{filter:brightness(1.07);transform:translateY(-2px)}
   .btn-ghost{border:1px solid var(--line);color:var(--gold-soft);margin-left:12px}
-  .btn-ghost:hover{border-color:var(--gold-soft)}
+  .btn-ghost:hover{border-color:var(--gold-soft);transform:translateY(-2px)}
 
   /* ---------- cards ---------- */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:-42px auto 0;position:relative}
-  .card{background:var(--bg2);border:1px solid var(--line-soft);border-radius:14px;padding:20px 22px}
+  .card{background:var(--bg2);border:1px solid var(--line-soft);border-radius:14px;padding:20px 22px;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:0 14px 34px rgba(0,0,0,.3)}
   .card .t{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
   .card .v{font-family:var(--serif);font-size:1.28rem;font-weight:600;line-height:1.35;margin-top:6px}
   .card .v.small{font-family:var(--sans);font-size:.95rem;font-weight:500;line-height:1.55}
@@ -65,11 +73,23 @@
   /* ---------- sections ---------- */
   section{padding:72px 0 8px}
   .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+  .sec-head .num{font-family:var(--serif);color:var(--gold);font-size:1.05rem;font-weight:700;letter-spacing:.14em;opacity:.9}
   .sec-head h2{font-family:var(--serif);font-size:clamp(1.85rem,3.6vw,2.5rem);font-weight:700}
   .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
   .prose{color:var(--muted);max-width:780px}
   .prose p+p{margin-top:14px}
   .prose strong{color:var(--text)}
+
+  /* ---------- figures / gallery ---------- */
+  .figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin-top:26px}
+  .fig{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:14px;transition:transform .3s,border-color .3s,box-shadow .3s}
+  .fig:hover{transform:translateY(-5px);border-color:var(--line);box-shadow:0 18px 44px rgba(217,178,106,.15)}
+  .fig img{width:100%;display:block;border-radius:10px}
+  .fig figcaption{padding:13px 6px 5px;font-size:.875rem;color:var(--muted);line-height:1.55}
+  .fig figcaption b{display:block;color:var(--text);font-family:var(--serif);font-size:1.12rem;font-weight:600;margin-bottom:3px}
+  .fig-wide{grid-column:1/-1}
+  .fig-wide img{max-height:560px;object-fit:contain;background:#000}
+  .credits{color:var(--muted);font-size:.8rem;opacity:.85;margin-top:18px;max-width:900px}
 
   /* ---------- timeline ---------- */
   .timeline{border-left:2px solid var(--line);margin:8px 0 0 6px}
@@ -80,7 +100,8 @@
 
   /* ---------- grids ---------- */
   .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-  .tile{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:26px 22px;text-align:center}
+  .tile{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:26px 22px;text-align:center;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .tile:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:0 14px 34px rgba(0,0,0,.3)}
   .tile .name{font-family:var(--serif);font-size:1.18rem;font-weight:600}
   .tile .role{color:var(--muted);font-size:.92rem;margin-top:4px}
   .tile .mail{font-size:.88rem;margin-top:10px;word-break:break-word}
@@ -88,7 +109,8 @@
 
   /* ---------- programme ---------- */
   .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-  .day{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:22px}
+  .day{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:22px;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .day:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:0 14px 34px rgba(0,0,0,.3)}
   .day .d{color:var(--gold);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
   .day h3{font-family:var(--serif);font-size:1.22rem;font-weight:600;margin:6px 0 8px}
   .day p{color:var(--muted);font-size:.93rem}
@@ -98,12 +120,7 @@
   .fee-table th,.fee-table td{border:1px solid var(--line-soft);padding:15px 18px;text-align:left}
   .fee-table thead th{background:var(--card);color:var(--gold);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
   .fee-table .price{font-family:var(--serif);font-size:1.45rem;font-weight:700;color:var(--text)}
-  .steps{counter-reset:step;list-style:none;max-width:780px}
-  .steps li{counter-increment:step;position:relative;padding:0 0 18px 52px;color:var(--muted)}
-  .steps li:before{content:counter(step);position:absolute;left:0;top:1px;width:32px;height:32px;border-radius:50%;
-    background:var(--card);border:1px solid var(--line);color:var(--gold-soft);font-weight:600;display:flex;align-items:center;justify-content:center}
   .callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:20px 24px;max-width:780px;margin:24px 0}
-  .soon{display:inline-block;padding:13px 30px;border-radius:999px;border:1px dashed var(--line);color:var(--muted);font-weight:600;font-size:.95rem;cursor:default}
 
   /* ---------- footer ---------- */
   footer{margin-top:86px;border-top:1px solid var(--line-soft);padding:36px 0 46px;color:var(--muted);font-size:.92rem}
@@ -132,6 +149,7 @@
     </a>
     <nav class="nav-links">
       <a href="#about">About</a>
+      <a href="#cosmos">Cosmos</a>
       <a href="#dates">Dates</a>
       <a href="#speakers">Speakers</a>
       <a href="#programme">Programme</a>
@@ -145,6 +163,8 @@
 
 <!-- ================= HERO ================= -->
 <div class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-stars" aria-hidden="true"></div>
   <div class="wrap">
     <div class="kicker">Indian Statistical Institute, Kolkata &nbsp;·&nbsp; 2 – 5 February 2027</div>
     <h1>Cosmology, Origins<span class="thin">and Gravity Symposium</span></h1>
@@ -168,7 +188,7 @@
 <!-- ================= ABOUT ================= -->
 <section id="about">
   <div class="wrap">
-    <div class="sec-head"><h2>About the symposium</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">01</span><h2>About the symposium</h2><div class="rule"></div></div>
     <div class="prose">
       <p>The <strong>Cosmology, Origins and Gravity Symposium (COGS 2027)</strong> is an
       invitation-only meeting devoted to current questions in <strong>cosmology and gravitation</strong>.
@@ -183,10 +203,56 @@
   </div>
 </section>
 
+<!-- ================= COSMOS IN IMAGES ================= -->
+<section id="cosmos">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>The cosmos in images</h2><div class="rule"></div></div>
+    <div class="prose">
+      <p>From the first instant of inflation to the shadows of black holes — some of the images that
+      have shaped modern cosmology and gravitation.</p>
+    </div>
+
+    <div class="figures">
+      <figure class="fig fig-wide">
+        <img src="images/history-of-universe-nasa-wmap.jpg" alt="NASA/WMAP illustration of the history of the Universe: inflation, the cosmic microwave background afterglow at 375,000 years, dark ages, first stars, galaxy development and dark-energy accelerated expansion over 13.77 billion years." loading="lazy">
+        <figcaption><b>History of the Universe</b>
+          From quantum fluctuations and <b style="display:inline;font-size:inherit;color:var(--gold-soft)">inflation</b> to the cosmic microwave
+          background “afterglow” at 375,000 years, the dark ages, the first stars, and the
+          dark-energy-driven expansion of today. <i>Image: NASA / WMAP Science Team.</i></figcaption>
+      </figure>
+
+      <figure class="fig">
+        <img src="images/cmb-planck-map.jpg" alt="All-sky map of cosmic microwave background temperature anisotropies measured by ESA's Planck satellite." loading="lazy">
+        <figcaption><b>Cosmic microwave background</b>
+          The oldest light in the Universe — temperature fluctuations of a few millionths of a degree,
+          as mapped by ESA's Planck satellite. <i>Image: ESA Planck Collaboration.</i></figcaption>
+      </figure>
+
+      <figure class="fig">
+        <img src="images/m87-eht-2019.jpg" alt="Four Event Horizon Telescope images of the black hole M87* observed in April 2019, showing the bright emission ring around its shadow." loading="lazy">
+        <figcaption><b>A black hole's shadow</b>
+          M87*, imaged by the Event Horizon Telescope in April 2019 — the first image of a black hole.
+          <i>Image: EHT Collaboration.</i></figcaption>
+      </figure>
+
+      <figure class="fig">
+        <img src="images/gw150914-ligo.png" alt="LIGO GW150914 gravitational-wave signal: the characteristic rising chirp waveform of two merging black holes." loading="lazy">
+        <figcaption><b>Gravitational waves</b>
+          The GW150914 chirp — the first direct detection of gravitational waves (LIGO, 2015),
+          from the merger of two black holes. <i>Image: LIGO / Virgo Collaboration (GWOSC).</i></figcaption>
+      </figure>
+    </div>
+
+    <p class="credits">Science imagery credits: NASA / WMAP Science Team · ESA Planck Collaboration ·
+      Event Horizon Telescope Collaboration · LIGO / Virgo Collaboration (Gravitational Wave Open Science Center).
+      Images are used here for illustrative purposes in a not-for-profit academic setting.</p>
+  </div>
+</section>
+
 <!-- ================= IMPORTANT DATES ================= -->
 <section id="dates">
   <div class="wrap">
-    <div class="sec-head"><h2>Dates</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">03</span><h2>Dates</h2><div class="rule"></div></div>
     <div class="timeline">
       <div class="tl"><div class="when">2 – 5 February 2027</div><div class="what">COGS 2027 symposium (Tuesday – Friday)</div></div>
     </div>
@@ -196,7 +262,7 @@
 <!-- ================= SPEAKERS ================= -->
 <section id="speakers">
   <div class="wrap">
-    <div class="sec-head"><h2>Invited speakers</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">04</span><h2>Invited speakers</h2><div class="rule"></div></div>
     <div class="prose" style="margin-bottom:22px">
       <p>Invited speakers will be announced here as they are confirmed.</p>
     </div>
@@ -211,7 +277,7 @@
 <!-- ================= PROGRAMME ================= -->
 <section id="programme">
   <div class="wrap">
-    <div class="sec-head"><h2>Programme</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">05</span><h2>Programme</h2><div class="rule"></div></div>
     <div class="prose" style="margin-bottom:22px">
       <p>The symposium runs from <strong>Tuesday 2 February</strong> to <strong>Friday 5 February 2027</strong>.
       The schedule of invited presentations and discussions will be shared with participants in due course.</p>
@@ -228,7 +294,7 @@
 <!-- ================= REGISTRATION ================= -->
 <section id="registration">
   <div class="wrap">
-    <div class="sec-head"><h2>Registration</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">06</span><h2>Registration</h2><div class="rule"></div></div>
     <div class="prose">
       <p>Participation is by invitation only. Registration information will be sent directly to invited participants. The registration fees are:</p>
     </div>
@@ -263,7 +329,7 @@
 <!-- ================= VENUE ================= -->
 <section id="venue">
   <div class="wrap">
-    <div class="sec-head"><h2>Venue &amp; travel</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">07</span><h2>Venue &amp; travel</h2><div class="rule"></div></div>
     <div class="prose">
       <p><strong>Indian Statistical Institute, Kolkata</strong><br>
       203 B. T. Road, Kolkata 700108, West Bengal, India<br>
@@ -285,7 +351,7 @@
 <!-- ================= COMMITTEE ================= -->
 <section id="committee">
   <div class="wrap">
-    <div class="sec-head"><h2>Organising committee</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">08</span><h2>Organising committee</h2><div class="rule"></div></div>
     <div class="prose" style="margin-bottom:22px">
       <p>COGS 2027 is organised by the <strong>Physics and Applied Mathematics Unit, Indian Statistical Institute, Kolkata</strong>.</p>
       <p><strong>Local Organising Committee</strong></p>
@@ -309,7 +375,7 @@
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="wrap">
-    <div class="sec-head"><h2>Contact</h2><div class="rule"></div></div>
+    <div class="sec-head"><span class="num">09</span><h2>Contact</h2><div class="rule"></div></div>
     <div class="prose">
       <p>For any queries about COGS 2027, please write to the local organising committee:</p>
       <p>📧 <a href="mailto:cogs.isical@gmail.com">cogs.isical@gmail.com</a><br>

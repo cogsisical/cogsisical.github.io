@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COGS 2027 — Cosmology, Origins and Gravity Symposium | ISI Kolkata</title>
+<meta name="description" content="Cosmology, Origins and Gravity Symposium (COGS 2027), 2–5 February 2027, Indian Statistical Institute, Kolkata. A four-day symposium for the cosmology and gravity community.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1122; --bg2:#0d1730; --card:rgba(255,255,255,.045);
+    --gold:#d9b26a; --gold-soft:#e6c687; --text:#e9ecf4; --muted:#a9b4c9;
+    --line:rgba(217,178,106,.22); --line-soft:rgba(255,255,255,.09);
+    --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+    --sans:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65}
+  a{color:var(--gold-soft);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* ---------- nav ---------- */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(10,17,34,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .nav-in{display:flex;align-items:center;gap:18px;padding:14px 22px;max-width:1080px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--text);font-family:var(--serif);font-size:1.32rem;font-weight:700;letter-spacing:.4px}
+  .brand:hover{text-decoration:none}
+  .nav-links{display:flex;gap:22px;margin-left:auto;overflow-x:auto;white-space:nowrap;padding:4px 0}
+  .nav-links a{color:var(--muted);font-size:.86rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase}
+  .nav-links a:hover{color:var(--gold-soft);text-decoration:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:96px 0 84px;
+    background:
+      radial-gradient(1100px 480px at 78% -12%,rgba(84,106,220,.32),transparent 62%),
+      radial-gradient(900px 420px at 12% 112%,rgba(217,178,106,.16),transparent 60%),
+      radial-gradient(2px 2px at 18% 32%,rgba(255,255,255,.55),transparent 100%),
+      radial-gradient(1.6px 1.6px at 68% 18%,rgba(255,255,255,.5),transparent 100%),
+      radial-gradient(1.6px 1.6px at 84% 58%,rgba(255,255,255,.42),transparent 100%),
+      radial-gradient(2px 2px at 34% 72%,rgba(255,255,255,.38),transparent 100%),
+      radial-gradient(1.4px 1.4px at 52% 44%,rgba(255,255,255,.45),transparent 100%),
+      radial-gradient(1.8px 1.8px at 92% 30%,rgba(255,255,255,.36),transparent 100%),
+      linear-gradient(180deg,#0b1329 0%,var(--bg) 100%)}
+  .kicker{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:.8rem;font-weight:600}
+  .hero h1{font-family:var(--serif);font-size:clamp(2.5rem,6vw,4.35rem);line-height:1.08;font-weight:700;margin:18px 0 10px}
+  .hero h1 .thin{display:block;font-weight:500;color:var(--gold-soft)}
+  .hero .lede{max-width:660px;color:var(--muted);font-size:1.12rem;margin:18px 0 30px}
+  .btn{display:inline-block;padding:13px 30px;border-radius:999px;font-weight:600;font-size:.95rem;letter-spacing:.03em}
+  .btn:hover{text-decoration:none}
+  .btn-gold{background:linear-gradient(135deg,#e2c184,#c69c53);color:#221a08}
+  .btn-gold:hover{filter:brightness(1.07)}
+  .btn-ghost{border:1px solid var(--line);color:var(--gold-soft);margin-left:12px}
+  .btn-ghost:hover{border-color:var(--gold-soft)}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:-42px auto 0;position:relative}
+  .card{background:var(--bg2);border:1px solid var(--line-soft);border-radius:14px;padding:20px 22px}
+  .card .t{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .card .v{font-family:var(--serif);font-size:1.28rem;font-weight:600;line-height:1.35;margin-top:6px}
+
+  /* ---------- sections ---------- */
+  section{padding:72px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(1.85rem,3.6vw,2.5rem);font-weight:700}
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .prose{color:var(--muted);max-width:780px}
+  .prose p+p{margin-top:14px}
+  .prose strong{color:var(--text)}
+
+  /* ---------- timeline ---------- */
+  .timeline{border-left:2px solid var(--line);margin:8px 0 0 6px}
+  .tl{position:relative;padding:2px 0 24px 28px}
+  .tl:before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+  .tl .when{font-weight:600;color:var(--text)}
+  .tl .what{color:var(--muted);font-size:.96rem}
+
+  /* ---------- grids ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .tile{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:26px 22px;text-align:center}
+  .tile .name{font-family:var(--serif);font-size:1.18rem;font-weight:600}
+  .tile .role{color:var(--muted);font-size:.92rem;margin-top:4px}
+  .tile .mail{font-size:.88rem;margin-top:10px;word-break:break-word}
+  .tba{color:var(--gold);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+
+  /* ---------- programme ---------- */
+  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .day{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:22px}
+  .day .d{color:var(--gold);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+  .day h3{font-family:var(--serif);font-size:1.22rem;font-weight:600;margin:6px 0 8px}
+  .day p{color:var(--muted);font-size:.93rem}
+
+  /* ---------- registration ---------- */
+  .fee-table{width:100%;border-collapse:collapse;margin:22px 0;max-width:760px}
+  .fee-table th,.fee-table td{border:1px solid var(--line-soft);padding:15px 18px;text-align:left}
+  .fee-table thead th{background:var(--card);color:var(--gold);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+  .fee-table .price{font-family:var(--serif);font-size:1.45rem;font-weight:700;color:var(--text)}
+  .steps{counter-reset:step;list-style:none;max-width:780px}
+  .steps li{counter-increment:step;position:relative;padding:0 0 18px 52px;color:var(--muted)}
+  .steps li:before{content:counter(step);position:absolute;left:0;top:1px;width:32px;height:32px;border-radius:50%;
+    background:var(--card);border:1px solid var(--line);color:var(--gold-soft);font-weight:600;display:flex;align-items:center;justify-content:center}
+  .callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:20px 24px;max-width:780px;margin:24px 0}
+  .soon{display:inline-block;padding:13px 30px;border-radius:999px;border:1px dashed var(--line);color:var(--muted);font-weight:600;font-size:.95rem;cursor:default}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:86px;border-top:1px solid var(--line-soft);padding:36px 0 46px;color:var(--muted);font-size:.92rem}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+
+  @media (max-width:640px){
+    .hero{padding:64px 0 62px}
+    .nav-links{gap:16px}
+    .btn-ghost{margin-left:0;margin-top:10px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#d9b26a" stroke-width="1.6"/>
+        <ellipse cx="24" cy="24" rx="21" ry="9" fill="none" stroke="#d9b26a" stroke-width="1.2" transform="rotate(-24 24 24)" opacity=".85"/>
+        <circle cx="24" cy="24" r="5.4" fill="#d9b26a"/>
+        <circle cx="41.2" cy="17.6" r="2.6" fill="#e6c687"/>
+      </svg>
+      COGS&nbsp;2027
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#dates">Dates</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#programme">Programme</a>
+      <a href="#registration">Registration</a>
+      <a href="#venue">Venue</a>
+      <a href="#committee">Committee</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">Indian Statistical Institute, Kolkata &nbsp;·&nbsp; 2 – 5 February 2027</div>
+    <h1>Cosmology, Origins<span class="thin">and Gravity Symposium</span></h1>
+    <p class="lede">A four-day symposium bringing together researchers, professors and students
+      working on cosmology and gravitation — to foster scientific exchange and future collaborations.</p>
+    <a class="btn btn-gold" href="#registration">Registration &amp; Fees</a>
+    <a class="btn btn-ghost" href="#contact">Contact the organisers</a>
+  </div>
+</div>
+
+<!-- ================= INFO CARDS ================= -->
+<div class="wrap">
+  <div class="cards">
+    <div class="card"><div class="t">Dates</div><div class="v">2 – 5 February 2027<br>(Tuesday – Friday)</div></div>
+    <div class="card"><div class="t">Venue</div><div class="v">Indian Statistical Institute, Kolkata</div></div>
+    <div class="card"><div class="t">Format</div><div class="v">On-site · 4 days</div></div>
+    <div class="card"><div class="t">Expected</div><div class="v">55 – 60 participants</div></div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>About the symposium</h2><div class="rule"></div></div>
+    <div class="prose">
+      <p>The <strong>Cosmology, Origins and Gravity Symposium (COGS 2027)</strong> aims to bring together
+      researchers, professors and students in the fields of <strong>cosmology and gravitation</strong>,
+      to foster scientific exchange and future collaborations.</p>
+      <p>It is organised by the active <strong>cosmology and gravity group</strong> at the
+      <strong>Physics and Applied Mathematics Unit, Indian Statistical Institute, Kolkata (ISI Kolkata)</strong>.
+      The meeting is <strong>on-site</strong>, spread over four days, and is <strong>not-for-profit</strong>.</p>
+      <p>The scientific programme will feature invited talks and contributed presentations.
+      The detailed programme will be announced in due course.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMPORTANT DATES ================= -->
+<section id="dates">
+  <div class="wrap">
+    <div class="sec-head"><h2>Important dates</h2><div class="rule"></div></div>
+    <div class="timeline">
+      <div class="tl"><div class="when">To be announced</div><div class="what">Registration opens</div></div>
+      <div class="tl"><div class="when">To be announced</div><div class="what">Registration closes</div></div>
+      <div class="tl"><div class="when">1 February 2027, 12:00 noon – 5 February 2027, 10:00 am</div>
+        <div class="what">Accommodation available (for participants who opt for it)</div></div>
+      <div class="tl"><div class="when">2 – 5 February 2027</div><div class="what">COGS 2027 symposium (Tuesday – Friday)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPEAKERS ================= -->
+<section id="speakers">
+  <div class="wrap">
+    <div class="sec-head"><h2>Invited speakers</h2><div class="rule"></div></div>
+    <div class="prose" style="margin-bottom:22px">
+      <p>Invited speakers will be announced here as they are confirmed.</p>
+    </div>
+    <div class="grid-3">
+      <div class="tile"><div class="tba">To be announced</div><div class="role">Invited speaker</div></div>
+      <div class="tile"><div class="tba">To be announced</div><div class="role">Invited speaker</div></div>
+      <div class="tile"><div class="tba">To be announced</div><div class="role">Invited speaker</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAMME ================= -->
+<section id="programme">
+  <div class="wrap">
+    <div class="sec-head"><h2>Programme</h2><div class="rule"></div></div>
+    <div class="prose" style="margin-bottom:22px">
+      <p>The symposium runs from <strong>Tuesday 2 February</strong> to <strong>Friday 5 February 2027</strong>.
+      The day-wise schedule will be published here closer to the event.</p>
+    </div>
+    <div class="days">
+      <div class="day"><div class="d">Day 1 · Tue, 2 Feb</div><h3>Schedule to be announced</h3><p>Scientific sessions, ISI Kolkata.</p></div>
+      <div class="day"><div class="d">Day 2 · Wed, 3 Feb</div><h3>Schedule to be announced</h3><p>Scientific sessions, ISI Kolkata.</p></div>
+      <div class="day"><div class="d">Day 3 · Thu, 4 Feb</div><h3>Schedule to be announced</h3><p>Scientific sessions, ISI Kolkata.</p></div>
+      <div class="day"><div class="d">Day 4 · Fri, 5 Feb</div><h3>Schedule to be announced</h3><p>Scientific sessions, ISI Kolkata.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REGISTRATION ================= -->
+<section id="registration">
+  <div class="wrap">
+    <div class="sec-head"><h2>Registration</h2><div class="rule"></div></div>
+    <div class="prose">
+      <p>Registration is open to all interested participants. The registration fee is as follows:</p>
+    </div>
+
+    <table class="fee-table">
+      <thead>
+        <tr><th></th><th>With accommodation</th><th>Without accommodation</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Registration fee</strong></td>
+          <td><span class="price">₹6,000</span></td>
+          <td><span class="price">₹2,000</span></td>
+        </tr>
+        <tr>
+          <td>Accommodation<br><span style="color:var(--muted);font-size:.88rem">1 Feb 2027, 12:00 noon – 5 Feb 2027, 10:00 am</span></td>
+          <td>Included</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="prose"><p><strong>How to register</strong></p></div>
+    <ol class="steps">
+      <li>Pay the registration fee by <strong>bank transfer / NEFT / IMPS / UPI</strong> (bank details will be published with the registration link).</li>
+      <li>Keep the <strong>payment receipt</strong> and note the <strong>transaction ID</strong>.</li>
+      <li>Fill in the registration form: enter your details, upload the payment receipt and the transaction ID.</li>
+      <li>You will receive an acknowledgement e-mail from the organisers.</li>
+    </ol>
+
+    <div class="callout">
+      <strong>Registration link</strong> — coming soon. The registration form (with payment details) will be
+      published here and announced by e-mail. For early enquiries, write to
+      <a href="mailto:ndb_r@isical.ac.in">ndb_r@isical.ac.in</a>.
+    </div>
+
+    <div><span class="soon">Registration opens soon</span></div>
+  </div>
+</section>
+
+<!-- ================= VENUE ================= -->
+<section id="venue">
+  <div class="wrap">
+    <div class="sec-head"><h2>Venue &amp; travel</h2><div class="rule"></div></div>
+    <div class="prose">
+      <p><strong>Indian Statistical Institute, Kolkata</strong><br>
+      203 B. T. Road, Kolkata 700108, West Bengal, India<br>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Indian+Statistical+Institute+203+B.T.+Road+Kolkata" target="_blank" rel="noopener">View on Google Maps →</a></p>
+      <p>Kolkata is well connected by air (Netaji Subhas Chandra Bose International Airport) and by rail
+      (Howrah and Sealdah stations). Detailed travel guidance will be shared with registered participants.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMITTEE ================= -->
+<section id="committee">
+  <div class="wrap">
+    <div class="sec-head"><h2>Organising committee</h2><div class="rule"></div></div>
+    <div class="prose" style="margin-bottom:22px">
+      <p>COGS 2027 is organised by the <strong>Physics and Applied Mathematics Unit, Indian Statistical Institute, Kolkata</strong>.</p>
+      <p><strong>Local Organising Committee</strong></p>
+    </div>
+    <div class="grid-3">
+      <div class="tile"><div class="name">Nilanjandev Bhaumik</div><div class="role">Local Organising Committee</div>
+        <div class="mail"><a href="mailto:ndb_r@isical.ac.in">ndb_r@isical.ac.in</a></div></div>
+      <div class="tile"><div class="name">Suddhasttwa Brahma</div><div class="role">Local Organising Committee</div>
+        <div class="mail"><a href="mailto:sbrahma@isical.ac.in">sbrahma@isical.ac.in</a></div></div>
+      <div class="tile"><div class="name">Rajibul Shaikh</div><div class="role">Local Organising Committee</div>
+        <div class="mail"><a href="mailto:rajibulsk@isical.ac.in">rajibulsk@isical.ac.in</a></div></div>
+      <div class="tile"><div class="name">Biswajit Das</div><div class="role">Local Organising Committee</div>
+        <div class="mail"><a href="mailto:bishu_pamu_r@isical.ac.in">bishu_pamu_r@isical.ac.in</a></div></div>
+      <div class="tile"><div class="name">Bhaswati Mandal</div><div class="role">Local Organising Committee</div>
+        <div class="mail"><a href="mailto:bhaswati.m_p@isical.ac.in">bhaswati.m_p@isical.ac.in</a></div></div>
+      <div class="tile"><div class="name">Subhajit Baramn</div><div class="role">Local Organising Committee</div>
+        <div class="mail"><a href="mailto:sb1991_v@isical.ac.in">sb1991_v@isical.ac.in</a></div></div>
+    </div>
+    <div class="prose" style="margin-top:26px">
+      <p><strong>Scientific Organising Committee</strong> — to be announced.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head"><h2>Contact</h2><div class="rule"></div></div>
+    <div class="prose">
+      <p>For any queries about COGS 2027, please write to the local organising committee:</p>
+      <p>📧 <a href="mailto:ndb_r@isical.ac.in">ndb_r@isical.ac.in</a><br>
+      Physics and Applied Mathematics Unit,<br>
+      Indian Statistical Institute, Kolkata,<br>
+      203 B. T. Road, Kolkata 700108, India</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2027 Cosmology, Origins and Gravity Symposium · Indian Statistical Institute, Kolkata</div>
+    <div><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

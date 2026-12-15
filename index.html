@@ -24,27 +24,22 @@
   a:hover{text-decoration:underline}
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
 
-  /* ---------- ambient background art (imagery as glowing backgrounds) ---------- */
-  .art{position:absolute;inset:0;z-index:0;pointer-events:none;background-repeat:no-repeat;
-    mix-blend-mode:screen}
-  .art-uni{background-image:url('images/history-of-universe-nasa-wmap.jpg');
-    background-position:right -30px center;background-size:auto 115%;opacity:.5;
-    -webkit-mask-image:radial-gradient(115% 115% at 78% 50%,black 42%,transparent 80%);
-    mask-image:radial-gradient(115% 115% at 78% 50%,black 42%,transparent 80%)}
-  .art-m87{background-image:url('images/m87-eht-2019.jpg');
-    background-position:right 12% center;background-size:auto 135%;opacity:.55;
-    -webkit-mask-image:radial-gradient(110% 110% at 80% 50%,black 40%,transparent 78%);
-    mask-image:radial-gradient(110% 110% at 80% 50%,black 40%,transparent 78%)}
-  .art-gw{background-image:url('images/gw150914-ligo.png');
-    filter:invert(1) hue-rotate(180deg);
-    background-position:right -20px center;background-size:auto 150%;opacity:.38;
-    -webkit-mask-image:radial-gradient(115% 115% at 80% 50%,black 40%,transparent 80%);
-    mask-image:radial-gradient(115% 115% at 80% 50%,black 40%,transparent 80%)}
-  .art-cmb{background-image:url('images/cmb-planck-map.jpg');
-    filter:invert(1) hue-rotate(180deg);
-    background-position:right -80px center;background-size:auto 165%;opacity:.32;
-    -webkit-mask-image:radial-gradient(110% 110% at 80% 50%,black 38%,transparent 78%);
-    mask-image:radial-gradient(110% 110% at 80% 50%,black 38%,transparent 78%)}
+  /* ---------- decorative artwork (only in text-free zones) ---------- */
+  .art-band{position:relative;height:clamp(150px,24vw,240px);margin:6px 0 -6px;pointer-events:none;
+    background-repeat:no-repeat;background-position:center;background-size:cover;
+    mix-blend-mode:screen;opacity:.5;
+    -webkit-mask-image:radial-gradient(78% 95% at 50% 50%,black 42%,transparent 82%);
+    mask-image:radial-gradient(78% 95% at 50% 50%,black 42%,transparent 82%)}
+  .band-m87{background-image:url('images/m87-eht-2019.jpg');background-size:auto 260%;background-position:center 32%}
+  .band-gw{background-image:url('images/gw150914-ligo.png');filter:invert(1) hue-rotate(180deg);background-size:contain;opacity:.42}
+  .dates-sec{min-height:430px}
+  .dates-art{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;
+    background:url('images/history-of-universe-nasa-wmap.jpg') center 62%/contain no-repeat;
+    opacity:.55;
+    -webkit-mask-image:radial-gradient(85% 95% at 50% 58%,black 45%,transparent 82%);
+    mask-image:radial-gradient(85% 95% at 50% 58%,black 45%,transparent 82%)}
+  .fee-scroll{overflow-x:auto;max-width:100%}
+  .fee-table{min-width:520px}
 
   /* ---------- nav ---------- */
   header.nav{position:sticky;top:0;z-index:50;background:rgba(10,17,34,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
@@ -61,10 +56,10 @@
       radial-gradient(1100px 480px at 78% -12%,rgba(84,106,220,.32),transparent 62%),
       radial-gradient(900px 420px at 12% 112%,rgba(217,178,106,.16),transparent 60%),
       linear-gradient(180deg,#0b1329 0%,var(--bg) 100%)}
-  .hero-bg{position:absolute;inset:0;background:url('images/planck-cmb-frequencies.jpg') center/cover no-repeat;
-    opacity:.32;mix-blend-mode:screen;
-    -webkit-mask-image:radial-gradient(120% 105% at 72% 45%,black 32%,transparent 78%);
-    mask-image:radial-gradient(120% 105% at 72% 45%,black 32%,transparent 78%)}
+  .hero-bg{position:absolute;inset:0;background:url('images/planck-cmb-frequencies.jpg') right center/cover no-repeat;
+    opacity:.30;mix-blend-mode:screen;
+    -webkit-mask-image:linear-gradient(to left,black 16%,transparent 52%);
+    mask-image:linear-gradient(to left,black 16%,transparent 52%)}
   .hero-stars{position:absolute;inset:0;
     background:
       radial-gradient(2px 2px at 18% 32%,rgba(255,255,255,.55),transparent 100%),
@@ -151,7 +146,12 @@
     .hero{padding:64px 0 62px}
     .nav-links{gap:16px}
     .btn-ghost{margin-left:0;margin-top:10px}
-    .art{opacity:.26}
+    .logo-hero{height:78px}
+    .poster-card{flex-direction:column;align-items:flex-start}
+    .poster-thumb{height:130px}
+    .art-band{height:150px;opacity:.35}
+    .dates-sec{min-height:300px}
+    .dates-art{opacity:.38}
   }
 </style>
 </head>
@@ -204,7 +204,6 @@
 
 <!-- ================= ABOUT ================= -->
 <section id="about">
-  <div class="art art-uni" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head"><span class="num">01</span><h2>About the symposium</h2><div class="rule"></div></div>
     <div class="prose">
@@ -221,8 +220,12 @@
   </div>
 </section>
 
+<!-- ============ decorative art band (text-free zone) ============ -->
+<div class="art-band band-m87" aria-hidden="true"></div>
+
 <!-- ================= IMPORTANT DATES ================= -->
-<section id="dates">
+<section id="dates" class="dates-sec">
+  <div class="dates-art" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head"><span class="num">02</span><h2>Dates</h2><div class="rule"></div></div>
     <div class="timeline">
@@ -233,7 +236,6 @@
 
 <!-- ================= SPEAKERS ================= -->
 <section id="speakers">
-  <div class="art art-m87" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head"><span class="num">03</span><h2>Invited speakers</h2><div class="rule"></div></div>
     <div class="prose" style="margin-bottom:22px">
@@ -247,9 +249,11 @@
   </div>
 </section>
 
+<!-- ============ decorative art band (text-free zone) ============ -->
+<div class="art-band band-gw" aria-hidden="true"></div>
+
 <!-- ================= PROGRAMME ================= -->
 <section id="programme">
-  <div class="art art-gw" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head"><span class="num">04</span><h2>Programme</h2><div class="rule"></div></div>
     <div class="prose" style="margin-bottom:22px">
@@ -267,13 +271,13 @@
 
 <!-- ================= REGISTRATION ================= -->
 <section id="registration">
-  <div class="art art-cmb" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head"><span class="num">05</span><h2>Registration</h2><div class="rule"></div></div>
     <div class="prose">
       <p>Participation is by invitation only. Registration information will be sent directly to invited participants. The registration fees are:</p>
     </div>
 
+    <div class="fee-scroll">
     <table class="fee-table">
       <thead>
         <tr><th></th><th>With accommodation</th><th>Without accommodation</th></tr>
@@ -291,6 +295,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
 
     <div class="callout">
       <strong>For invited participants:</strong> Payment is by bank transfer. The organisers will share

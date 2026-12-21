@@ -8,4 +8,4 @@ Source of the official website for the **Cosmology, Origins & Gravity Symposium 
 The site is a single self-contained `index.html` (no build step). To update it, edit `index.html`
 and push to `main` — GitHub Pages publishes it automatically.
 
-Maintained by the local organising committee.
+Maintained by the organising committee.

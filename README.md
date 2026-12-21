@@ -1,6 +1,6 @@
 # COGS 2027 — conference website
 
-Source of the official website for the **Cosmology, Origins and Gravity Symposium (COGS 2027)** —
+Source of the official website for the **Cosmology, Origins & Gravity Symposium (COGS 2027)** —
 2–5 February 2027, Indian Statistical Institute, Kolkata.
 
 **Live site:** https://cogsisical.github.io

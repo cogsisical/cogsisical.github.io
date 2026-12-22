@@ -80,6 +80,13 @@
 
   /* ---------- grids ---------- */
   .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .spk-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;margin-top:6px}
+  .spk-h{font-family:var(--serif);font-size:1.32rem;font-weight:700;color:var(--gold);margin:0 0 14px}
+  .spk-list{margin:0;padding-left:22px}
+  .spk-list li{margin:0 0 13px;font-family:var(--serif);font-size:1.08rem;font-weight:600;line-height:1.35}
+  .spk-list .m{font-family:var(--sans);font-size:.83rem;font-weight:400;display:block;margin-top:2px;word-break:break-word}
+  .spk-list .m a{color:var(--muted)}
+  .spk-list .m a:hover{color:var(--gold)}
   .tile{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:26px 22px;text-align:center}
   .tile .name{font-family:var(--serif);font-size:1.18rem;font-weight:600}
   .tile .role{color:var(--muted);font-size:.92rem;margin-top:4px}
@@ -196,14 +203,39 @@
 <!-- ================= SPEAKERS ================= -->
 <section id="speakers">
   <div class="wrap">
-    <div class="sec-head"><h2>Invited speakers</h2><div class="rule"></div></div>
-    <div class="prose" style="margin-bottom:22px">
-      <p>Invited speakers will be announced here as they are confirmed.</p>
-    </div>
-    <div class="grid-3">
-      <div class="tile"><div class="tba">To be announced</div><div class="role">Invited speaker</div></div>
-      <div class="tile"><div class="tba">To be announced</div><div class="role">Invited speaker</div></div>
-      <div class="tile"><div class="tba">To be announced</div><div class="role">Invited speaker</div></div>
+    <div class="sec-head"><h2>Speakers</h2><div class="rule"></div></div>
+    <div class="spk-cols">
+      <div>
+        <h3 class="spk-h">Plenary speakers</h3>
+        <ol class="spk-list">
+          <li>L. Sriramkumar<span class="m"><a href="mailto:sriram@physics.iitm.ac.in">sriram@physics.iitm.ac.in</a></span></li>
+          <li>Rajeev Kumar Jain<span class="m"><a href="mailto:rkjain@iisc.ac.in">rkjain@iisc.ac.in</a></span></li>
+          <li>Koushik Dutta<span class="m"><a href="mailto:koushik@iiserkol.ac.in">koushik@iiserkol.ac.in</a></span></li>
+          <li>Diptarka Das<span class="m"><a href="mailto:didas@iitk.ac.in">didas@iitk.ac.in</a><br><a href="mailto:diptarka.das@gmail.com">diptarka.das@gmail.com</a></span></li>
+          <li>S. Shankaranarayanan<span class="m"><a href="mailto:shanki@phy.iitb.ac.in">shanki@phy.iitb.ac.in</a></span></li>
+          <li>Gautam Mandal<span class="m"><a href="mailto:mandal@theory.tifr.res.in">mandal@theory.tifr.res.in</a></span></li>
+          <li>Sushant G. Ghosh<span class="m"><a href="mailto:sghosh2@jmi.ac.in">sghosh2@jmi.ac.in</a></span></li>
+          <li>Soumitra SenGupta<span class="m"><a href="mailto:tpssg@iacs.res.in">tpssg@iacs.res.in</a></span></li>
+          <li>Ranjan Laha<span class="m"><a href="mailto:ranjan.laha@cern.ch">ranjan.laha@cern.ch</a></span></li>
+          <li>Sunandan Gangopadhyay<span class="m"><a href="mailto:sunandan.gangopadhyay@bose.res.in">sunandan.gangopadhyay@bose.res.in</a></span></li>
+          <li>Golam Mortuza Hossain<span class="m"><a href="mailto:ghossain@iiserkol.ac.in">ghossain@iiserkol.ac.in</a></span></li>
+          <li>Archana Pai<span class="m"><a href="mailto:archanap@iitb.ac.in">archanap@iitb.ac.in</a><br><a href="mailto:rchana@phy.iitb.ac.in">rchana@phy.iitb.ac.in</a></span></li>
+          <li>Aninda Sinha<span class="m"><a href="mailto:asinha@iisc.ac.in">asinha@iisc.ac.in</a></span></li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="spk-h">Invited speakers</h3>
+        <ol class="spk-list">
+          <li>Tanmoy Paul<span class="m"><a href="mailto:pul.tnmy9@gmail.com">pul.tnmy9@gmail.com</a></span></li>
+          <li>Dibya Chakraborty<span class="m"><a href="mailto:dibyac@fisica.ugto.mx">dibyac@fisica.ugto.mx</a></span></li>
+          <li>Prashant Kocherlakota<span class="m"><a href="mailto:kocherlakota@cmi.ac.in">kocherlakota@cmi.ac.in</a><br><a href="mailto:kocherlakota@fas.harvard.edu">kocherlakota@fas.harvard.edu</a></span></li>
+          <li>Wali Hossain<span class="m"><a href="mailto:wali@ctp-jamia.res.in">wali@ctp-jamia.res.in</a></span></li>
+          <li>Suvashis Maity<span class="m"><a href="mailto:suvashis@physics.iitm.ac.in">suvashis@physics.iitm.ac.in</a></span></li>
+          <li>Ashish Shukla<span class="m"><a href="mailto:ashish.shukla@saha.ac.in">ashish.shukla@saha.ac.in</a></span></li>
+          <li>Alexey Golovnev<span class="m"><a href="mailto:agolovnev@yandex.ru">agolovnev@yandex.ru</a></span></li>
+          <li>Apratim Kaviraj<span class="m"><a href="mailto:akaviraj@iitk.ac.in">akaviraj@iitk.ac.in</a></span></li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>

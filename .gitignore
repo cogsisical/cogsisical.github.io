@@ -1,0 +1,5 @@
+# credential files — never commit these
+github-pat.txt
+github-pat*
+*.pat
+.env

@@ -82,6 +82,11 @@
   .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
   .spk-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;margin-top:6px}
   .spk-h{font-family:var(--serif);font-size:1.32rem;font-weight:700;color:var(--gold);margin:0 0 14px}
+  .mem-list{list-style:none;margin:6px auto 0;padding:0;max-width:640px;text-align:center}
+  .mem-list li{margin:0 0 13px;font-family:var(--serif);font-size:1.12rem;font-weight:600;line-height:1.45}
+  .mem-list .e{font-family:var(--sans);font-size:.84rem;font-weight:400}
+  .mem-list .e a{color:var(--muted)}
+  .mem-list .e a:hover{color:var(--gold)}
   .spk-list{margin:0;padding-left:22px}
   .spk-list li{margin:0 0 13px;font-family:var(--serif);font-size:1.08rem;font-weight:600;line-height:1.35}
   .tile{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:26px 22px;text-align:center}
@@ -333,16 +338,16 @@
       <p>COGS 2027 is organised by the <strong>Physics and Applied Mathematics Unit, Indian Statistical Institute, Kolkata</strong>.</p>
       <p><strong>Organising Committee</strong></p>
     </div>
-    <div class="grid-3">
-      <div class="tile"><div class="name">Suddhasattwa Brahma</div><div class="mail"><a href="mailto:sbrahma@isical.ac.in">sbrahma@isical.ac.in</a></div></div>
-      <div class="tile"><div class="name">Rajibul Shaikh</div><div class="mail"><a href="mailto:rajibulsk@isical.ac.in">rajibulsk@isical.ac.in</a></div></div>
-      <div class="tile"><div class="name">Amit Dutta Banik</div><div class="mail"><a href="mailto:amitdbanik@gmail.com">amitdbanik@gmail.com</a></div></div>
-      <div class="tile"><div class="name">Bhaswati Mandal</div><div class="mail"><a href="mailto:bhaswati.m_p@isical.ac.in">bhaswati.m_p@isical.ac.in</a></div></div>
-      <div class="tile"><div class="name">Biswajit Das</div><div class="mail"><a href="mailto:bishu_pamu_r@isical.ac.in">bishu_pamu_r@isical.ac.in</a></div></div>
-      <div class="tile"><div class="name">Subhajit Barman</div><div class="mail"><a href="mailto:sb1991_v@isical.ac.in">sb1991_v@isical.ac.in</a></div></div>
-      <div class="tile"><div class="name">Tanima Duary</div><div class="mail"><a href="mailto:tanima_r@isical.ac.in">tanima_r@isical.ac.in</a></div></div>
-      <div class="tile"><div class="name">Nilanjandev Bhaumik</div><div class="mail"><a href="mailto:nilanjandevbhaumik@gmail.com">nilanjandevbhaumik@gmail.com</a></div></div>
-    </div>
+    <ul class="mem-list">
+      <li>Suddhasattwa Brahma <span class="e">(<a href="mailto:sbrahma@isical.ac.in">sbrahma@isical.ac.in</a>)</span></li>
+      <li>Rajibul Shaikh <span class="e">(<a href="mailto:rajibulsk@isical.ac.in">rajibulsk@isical.ac.in</a>)</span></li>
+      <li>Amit Dutta Banik <span class="e">(<a href="mailto:amitdbanik@gmail.com">amitdbanik@gmail.com</a>)</span></li>
+      <li>Bhaswati Mandal <span class="e">(<a href="mailto:bhaswati.m_p@isical.ac.in">bhaswati.m_p@isical.ac.in</a>)</span></li>
+      <li>Biswajit Das <span class="e">(<a href="mailto:bishu_pamu_r@isical.ac.in">bishu_pamu_r@isical.ac.in</a>)</span></li>
+      <li>Subhajit Barman <span class="e">(<a href="mailto:sb1991_v@isical.ac.in">sb1991_v@isical.ac.in</a>)</span></li>
+      <li>Nilanjandev Bhaumik <span class="e">(<a href="mailto:nilanjandevbhaumik@gmail.com">nilanjandevbhaumik@gmail.com</a>)</span></li>
+      <li>Tanima Duary <span class="e">(<a href="mailto:tanima_r@isical.ac.in">tanima_r@isical.ac.in</a>)</span></li>
+    </ul>
   </div>
 </section>
 

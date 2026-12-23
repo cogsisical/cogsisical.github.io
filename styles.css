@@ -13,14 +13,14 @@
   a:hover{text-decoration:underline}
   .wrap{max-width:1240px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
 
-  /* ---------- decorative artwork (only in text-free zones) ---------- */
-  .art-band{position:relative;height:clamp(150px,24vw,240px);margin:6px 0 -6px;pointer-events:none;
-    background-repeat:no-repeat;background-position:center;background-size:cover;
-    mix-blend-mode:screen;opacity:.5;
-    -webkit-mask-image:radial-gradient(78% 95% at 50% 50%,black 42%,transparent 82%);
-    mask-image:radial-gradient(78% 95% at 50% 50%,black 42%,transparent 82%)}
-  .band-m87{background-image:url('images/m87-eht-single-02.png');background-size:auto 165%;background-position:78% 44%;opacity:.55}
-  .band-gw{background-image:url('images/gw-lvk-cosmic-02.png');background-size:cover;background-position:center 44%;opacity:.6}
+  /* ---------- side artwork (shares rows with content) ---------- */
+  .art-side{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;
+    background-repeat:no-repeat;background-position:right center;
+    -webkit-mask-image:linear-gradient(to left,black 22%,transparent 60%);
+    mask-image:linear-gradient(to left,black 22%,transparent 60%)}
+  .art-m87{background-image:url('images/m87-eht-single-02.png');background-size:auto 96%;opacity:.5}
+  .art-masses{background-image:url('images/masses-stellar-graveyard-02.jpg');background-size:auto 88%;opacity:.38;background-position:right 46%}
+  #about,#speakers{position:relative;overflow:hidden}
   .dates-sec{min-height:430px}
   .dates-art{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;
     background:url('images/history-of-universe-nasa-wmap.jpg') 92% 58%/contain no-repeat;
@@ -158,7 +158,7 @@
     .logo-hero{height:78px}
     .poster-card{flex-direction:column;align-items:flex-start}
     .poster-thumb{height:130px}
-    .art-band{height:150px;opacity:.35}
+    .art-side{opacity:.3}
     .dates-sec{min-height:300px}
     .dates-art{opacity:.38}
   }

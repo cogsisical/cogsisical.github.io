@@ -157,14 +157,17 @@
     .poster-card{flex-direction:column;align-items:flex-start}
     .poster-thumb{height:130px}
     .side-row{flex-direction:column;align-items:flex-start}
-  .side-img,.side-img-wide{width:100%;max-width:480px;margin-top:22px;align-self:center}
     .dates-sec{min-height:300px}
     .dates-art{opacity:.38}
   }
 
   @media (max-width:1000px){
-    .side-row{flex-direction:column;align-items:flex-start}
-    .side-img,.side-img-wide{width:100%;max-width:520px;margin-top:22px;align-self:center}
+    .side-row{position:relative;display:block}
+    .side-row .prose,.side-row .spk-cols{position:relative;z-index:1}
+    .side-img,.side-img-wide{position:absolute;right:0;top:0;z-index:0;pointer-events:none;
+      width:100%;height:100%;max-width:none;margin:0;
+      object-fit:contain;object-position:92% 50%;
+      mix-blend-mode:screen;opacity:.55}
   }
   .venue-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0 6px}
   .venue-shots img{width:100%;height:220px;object-fit:cover;mix-blend-mode:screen}
